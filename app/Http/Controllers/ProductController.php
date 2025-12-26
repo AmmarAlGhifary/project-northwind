@@ -5,6 +5,8 @@ namespace App\Http\Controllers;
 use Illuminate\Http\Request;
 use App\Models\Product;
 use Illuminate\Support\Facades\Log;
+use App\Exports\ProductsExport;
+use Maatwebsite\Excel\Facades\Excel;
 
 class ProductController extends Controller
 {
@@ -82,6 +84,10 @@ class ProductController extends Controller
         return redirect()->route('produk.index')->with('success', 'Produk berhasil diupdate');
     }
 
+    public function export(){
+        return Excel::download(new ProductsExport, 'data-produk-northwind.xlsx');
+    }
+
     public function show($id)
     {
         Log::info('🔍 Visiting Product Detail for ID: ' . $id);
@@ -89,7 +95,7 @@ class ProductController extends Controller
         $product = Product::findOrFail($id);
         return view('products.show', compact('product'));
     }
-    
+
     public function destroy($id)
     {
         Log::warning('⚠️ Attempting Delete for ID: ' . $id);

@@ -10,6 +10,8 @@ use App\Models\Customer;
 use App\Models\Employee;
 use App\Models\Shipper;
 use App\Models\Product;
+use App\Exports\OrdersExport;
+use Maatwebsite\Excel\Facades\Excel;
 
 class OrderController extends Controller
 {
@@ -58,6 +60,10 @@ class OrderController extends Controller
         // $products = Product::all();
 
         return view('orders.show', compact('order', 'products'));
+    }
+
+    public function export(){
+        return Excel::download(new OrdersExport, 'data-orders-northwind.xlsx');
     }
 
     public function store(Request $request)  {

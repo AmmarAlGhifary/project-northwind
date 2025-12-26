@@ -11,7 +11,10 @@
             <h2>Daftar Orders</h2>
             <div>
                 <a href="{{ url('/') }}" class="btn btn-secondary me-2">← Home</a>
-                <a href="{{ route('orders.create') }}" class="btn btn-success">+ Tambah Order</a>
+                <a href="{{ route('orders.export') }}" class="btn btn-success me-2 shadow-sm">
+                    <i class="bi bi-file-earmark-excel"></i> Export Excel
+                </a>
+                <a href="{{ route('orders.create') }}" class="btn btn-primary">+ Tambah Order</a>
             </div>
         </div>
 
